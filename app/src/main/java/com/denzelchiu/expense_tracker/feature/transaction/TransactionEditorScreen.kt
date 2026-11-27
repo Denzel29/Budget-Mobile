@@ -16,6 +16,7 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CurrencyExchange
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
@@ -47,6 +48,8 @@ import com.denzelchiu.expense_tracker.R
 import com.denzelchiu.expense_tracker.core.money.ExchangeRate
 import com.denzelchiu.expense_tracker.core.money.MoneyParser
 import com.denzelchiu.expense_tracker.ui.components.AccountPickerSheet
+import com.denzelchiu.expense_tracker.ui.components.CategoryIcons
+import com.denzelchiu.expense_tracker.ui.components.CategoryPickerSheet
 import com.denzelchiu.expense_tracker.ui.components.CurrencyTag
 import com.denzelchiu.expense_tracker.ui.components.DetailScreen
 import com.denzelchiu.expense_tracker.ui.components.ErrorText
@@ -56,6 +59,7 @@ import com.denzelchiu.expense_tracker.ui.components.FormDivider
 import com.denzelchiu.expense_tracker.ui.components.FormRow
 import com.denzelchiu.expense_tracker.ui.components.FormTextRow
 import com.denzelchiu.expense_tracker.ui.components.PrimaryButton
+import com.denzelchiu.expense_tracker.ui.components.categoryPath
 import com.denzelchiu.expense_tracker.ui.components.SegmentedControl
 import com.denzelchiu.expense_tracker.ui.format.dateFieldLabel
 import com.denzelchiu.expense_tracker.ui.format.text
@@ -75,6 +79,7 @@ fun TransactionEditorScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     var picker by rememberSaveable { mutableStateOf<Picker?>(null) }
     var showDate by rememberSaveable { mutableStateOf(false) }
+    var showCategory by rememberSaveable { mutableStateOf(false) }
     var showTime by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(state.saved) { if (state.saved) onClose() }
 
@@ -122,7 +127,7 @@ fun TransactionEditorScreen(
         if (state.kind == EntryKind.TRANSFER) {
             TransferFields(state, viewModel, onPick = { picker = it }, onDate = { showDate = true }, onTime = { showTime = true })
         } else {
-            EntryFields(state, viewModel, onPick = { picker = Picker.FROM }, onDate = { showDate = true }, onTime = { showTime = true })
+            EntryFields(state, viewModel, onPick = { picker = Picker.FROM }, onCategory = { showCategory = true }, onDate = { showDate = true }, onTime = { showTime = true })
         }
     }
 
@@ -144,6 +149,18 @@ fun TransactionEditorScreen(
             onDismiss = { picker = null },
         )
     }
+    if (showCategory) {
+        CategoryPickerSheet(
+            categories = state.categories,
+            type = state.categoryType,
+            selectedId = state.categoryId,
+            onSelect = {
+                viewModel.setCategory(it)
+                showCategory = false
+            },
+            onDismiss = { showCategory = false },
+        )
+    }
     if (showDate) DateDialog(state.date, onConfirm = viewModel::setDate, onDismiss = { showDate = false })
     if (showTime) TimeDialog(state.time, onConfirm = viewModel::setTime, onDismiss = { showTime = false })
 }
@@ -153,6 +170,7 @@ private fun EntryFields(
     state: TransactionEditorUiState,
     viewModel: TransactionEditorViewModel,
     onPick: () -> Unit,
+    onCategory: () -> Unit,
     onDate: () -> Unit,
     onTime: () -> Unit,
 ) {
@@ -164,6 +182,16 @@ private fun EntryFields(
             state = state,
             isError = EditorField.ACCOUNT in state.errors,
             onClick = onPick,
+        )
+        FormDivider()
+        val byId = state.categories.associateBy { it.id }
+        val categoryName = state.category?.let { categoryPath(it, byId) }
+        FormRow(
+            icon = state.category?.let { CategoryIcons.get(it.iconKey) } ?: Icons.Outlined.Sell,
+            label = stringResource(R.string.label_category),
+            value = categoryName ?: stringResource(R.string.uncategorized),
+            valueIsPlaceholder = categoryName == null,
+            onClick = onCategory,
         )
         FormDivider()
         FormTextRow(

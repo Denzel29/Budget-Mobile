@@ -3,6 +3,7 @@ package com.denzelchiu.expense_tracker.data.db
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
@@ -62,6 +63,9 @@ abstract class TransactionDao {
     @Query("SELECT COUNT(*) FROM transactions WHERE accountId = :accountId")
     abstract suspend fun countForAccount(accountId: Long): Int
 
+    @Query("UPDATE transactions SET categoryId = :categoryId, updatedAt = :now WHERE id = :id")
+    abstract suspend fun setCategory(id: Long, categoryId: Long?, now: Long)
+
     @Insert
     abstract suspend fun insert(transaction: TransactionEntity): Long
 
@@ -92,5 +96,80 @@ abstract class TransactionDao {
         val keep = rows.map { it.id }.filter { it != 0L }
         if (keep.isEmpty()) deleteTransferGroup(transferId) else deleteTransferGroupExcept(transferId, keep)
         upsertAll(rows)
+    }
+}
+
+@Dao
+interface CategoryDao {
+    @Query("SELECT * FROM categories ORDER BY type, sortOrder, id")
+    fun observeAll(): Flow<List<CategoryEntity>>
+
+    @Query("SELECT * FROM categories WHERE id = :id")
+    suspend fun get(id: Long): CategoryEntity?
+
+    @Query("SELECT COALESCE(MAX(sortOrder), -1) + 1 FROM categories WHERE type = :type AND parentId IS :parentId")
+    suspend fun nextSortOrder(type: String, parentId: Long?): Int
+
+    @Query("SELECT COUNT(*) FROM transactions WHERE categoryId = :id")
+    suspend fun countTransactions(id: Long): Int
+
+    @Query("SELECT COUNT(*) FROM categories WHERE parentId = :id")
+    suspend fun countChildren(id: Long): Int
+
+    @Query("SELECT COUNT(*) FROM budgets WHERE categoryId = :id")
+    suspend fun countBudgets(id: Long): Int
+
+    @Insert
+    suspend fun insert(category: CategoryEntity): Long
+
+    @Update
+    suspend fun update(category: CategoryEntity)
+
+    @Query("UPDATE categories SET archived = 1 WHERE id = :id OR parentId = :id")
+    suspend fun archiveWithChildren(id: Long)
+
+    @Query("UPDATE categories SET archived = 0 WHERE parentId = :parentId")
+    suspend fun unarchiveChildren(parentId: Long)
+
+    @Query("DELETE FROM categories WHERE id = :id")
+    suspend fun deleteById(id: Long)
+}
+
+@Dao
+abstract class BudgetDao {
+    @Query("SELECT * FROM budgets WHERE month = :month")
+    abstract fun observeMonth(month: String): Flow<List<BudgetEntity>>
+
+    @Query("SELECT * FROM budgets WHERE month = :month")
+    abstract suspend fun getMonth(month: String): List<BudgetEntity>
+
+    @Query("SELECT * FROM month_plans WHERE month = :month")
+    abstract suspend fun getPlan(month: String): MonthPlanEntity?
+
+    @Query("SELECT * FROM month_plans WHERE month = :month")
+    abstract fun observePlan(month: String): Flow<MonthPlanEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    abstract suspend fun upsertPlan(plan: MonthPlanEntity)
+
+    @Query("DELETE FROM budgets WHERE month = :month AND categoryId = :categoryId")
+    abstract suspend fun delete(month: String, categoryId: Long)
+
+    @Query("UPDATE budgets SET plannedMinor = :planned WHERE month = :month AND categoryId = :categoryId")
+    abstract suspend fun updatePlanned(month: String, categoryId: Long, planned: Long): Int
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    abstract suspend fun insertAll(budgets: List<BudgetEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    abstract suspend fun insert(budget: BudgetEntity): Long
+
+    @Transaction
+    open suspend fun setPlanned(month: String, categoryId: Long, planned: Long) {
+        if (planned <= 0) {
+            delete(month, categoryId)
+        } else if (updatePlanned(month, categoryId, planned) == 0) {
+            insert(BudgetEntity(month = month, categoryId = categoryId, plannedMinor = planned))
+        }
     }
 }

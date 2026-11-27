@@ -4,8 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.denzelchiu.expense_tracker.core.money.AppCurrency
 import com.denzelchiu.expense_tracker.data.repository.AccountRepository
+import com.denzelchiu.expense_tracker.data.repository.BudgetRepository
+import com.denzelchiu.expense_tracker.data.repository.CategoryRepository
 import com.denzelchiu.expense_tracker.data.repository.TransactionRepository
 import com.denzelchiu.expense_tracker.domain.AccountLabels
+import com.denzelchiu.expense_tracker.domain.BudgetCalculator
+import com.denzelchiu.expense_tracker.domain.BudgetSummary
 import com.denzelchiu.expense_tracker.domain.FlowTotals
 import com.denzelchiu.expense_tracker.domain.MonthlySummary
 import com.denzelchiu.expense_tracker.domain.model.AccountWithBalance
@@ -25,12 +29,18 @@ data class HomeUiState(
     val income: Long = 0,
     val accounts: List<AccountWithBalance> = emptyList(),
     val labels: Map<Long, String> = emptyMap(),
-)
+    /** This month's plan against actual. Has no lines until a budget is set. */
+    val budget: BudgetSummary = BudgetSummary(emptyList(), 0, 0, 0, 0),
+) {
+    val hasBudget: Boolean get() = budget.lines.isNotEmpty()
+}
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     accountRepository: AccountRepository,
     transactionRepository: TransactionRepository,
+    categoryRepository: CategoryRepository,
+    budgetRepository: BudgetRepository,
     clock: Clock,
 ) : ViewModel() {
 
@@ -40,7 +50,10 @@ class HomeViewModel @Inject constructor(
     val state: StateFlow<HomeUiState> = combine(
         accountRepository.observeAccountsWithBalance(),
         transactionRepository.observeBetween(range.first, range.second),
-    ) { accounts, monthTransactions ->
+        categoryRepository.observeAll(),
+        budgetRepository.observeBudgets(month),
+        budgetRepository.observeExpectedIncome(month),
+    ) { accounts, monthTransactions, categories, budgets, expectedIncome ->
         val rwf = MonthlySummary.calculate(monthTransactions)[AppCurrency.RWF] ?: FlowTotals()
         HomeUiState(
             month = month,
@@ -48,6 +61,7 @@ class HomeViewModel @Inject constructor(
             income = rwf.income,
             accounts = accounts,
             labels = AccountLabels.of(accounts.map { it.account }),
+            budget = BudgetCalculator.summarize(categories, budgets, monthTransactions, expectedIncome),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState(month = month))
 }

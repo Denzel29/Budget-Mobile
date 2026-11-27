@@ -27,6 +27,7 @@ internal object TestData {
         time: String = "2026-11-27T10:00",
         transferId: String? = null,
         feeFor: String? = null,
+        categoryId: Long? = null,
         id: Long = nextId++,
     ) = Transaction(
         id = id,
@@ -37,5 +38,6 @@ internal object TestData {
         occurredAt = at(time),
         transferId = transferId,
         feeForTransferId = feeFor,
+        categoryId = categoryId,
     )
 }

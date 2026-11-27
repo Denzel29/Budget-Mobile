@@ -14,6 +14,9 @@ object NavArgs {
     const val ACCOUNT_ID = "accountId"
     const val TX_ID = "txId"
     const val KIND = "kind"
+    const val CATEGORY_ID = "categoryId"
+    const val CATEGORY_TYPE = "categoryType"
+    const val PARENT_ID = "parentId"
 }
 
 /** Route patterns and builders for every screen. */
@@ -30,6 +33,23 @@ object Routes {
     const val TRANSACTION_EDITOR =
         "transaction_edit?${NavArgs.TX_ID}={${NavArgs.TX_ID}}&${NavArgs.KIND}={${NavArgs.KIND}}" +
             "&${NavArgs.ACCOUNT_ID}={${NavArgs.ACCOUNT_ID}}"
+
+    const val CATEGORY_EDITOR =
+        "category_edit?${NavArgs.CATEGORY_ID}={${NavArgs.CATEGORY_ID}}&${NavArgs.CATEGORY_TYPE}={${NavArgs.CATEGORY_TYPE}}" +
+            "&${NavArgs.PARENT_ID}={${NavArgs.PARENT_ID}}"
+    const val CATEGORY_SPENDING = "category_spending/{${NavArgs.CATEGORY_ID}}"
+
+    /** Edit [id], or create a category of [type], or a subcategory of [parentId]. */
+    fun categoryEditor(id: Long? = null, type: String? = null, parentId: Long? = null): String {
+        val params = buildList {
+            if (id != null) add("${NavArgs.CATEGORY_ID}=$id")
+            if (type != null) add("${NavArgs.CATEGORY_TYPE}=$type")
+            if (parentId != null) add("${NavArgs.PARENT_ID}=$parentId")
+        }
+        return if (params.isEmpty()) "category_edit" else "category_edit?" + params.joinToString("&")
+    }
+
+    fun categorySpending(id: Long) = "category_spending/$id"
 
     fun accountDetail(id: Long) = "account/$id"
 

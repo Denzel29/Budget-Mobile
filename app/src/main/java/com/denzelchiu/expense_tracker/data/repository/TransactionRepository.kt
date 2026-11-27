@@ -1,5 +1,6 @@
 package com.denzelchiu.expense_tracker.data.repository
 
+import com.denzelchiu.expense_tracker.data.db.DefaultCategories
 import com.denzelchiu.expense_tracker.data.db.TransactionDao
 import com.denzelchiu.expense_tracker.data.db.TransactionEntity
 import com.denzelchiu.expense_tracker.data.db.toDomain
@@ -46,11 +47,22 @@ class TransactionRepository @Inject constructor(
         return transaction.id
     }
 
+    /** Changes only the category of one transaction. Transfer legs never have a category. */
+    suspend fun setCategory(id: Long, categoryId: Long?) {
+        val tx = dao.get(id) ?: return
+        if (tx.transferId != null) return
+        dao.setCategory(id, categoryId, clock.millis())
+    }
+
     /** Saves both legs and the fee of a transfer together. */
     suspend fun saveTransfer(plan: TransferPlan) {
         val now = clock.millis()
         val created = dao.getTransferGroup(plan.transferId).associate { it.id to it.createdAt }
-        val rows = plan.rows.map { it.toEntity(createdAt = created[it.id] ?: now, updatedAt = now) }
+        val rows = plan.rows.map { row ->
+            // Transfer fees are expenses filed under Fees, so they count in reports and budgets.
+            val filed = if (row.isFee && row.categoryId == null) row.copy(categoryId = DefaultCategories.FEES_ID) else row
+            filed.toEntity(createdAt = created[row.id] ?: now, updatedAt = now)
+        }
         dao.saveTransferGroup(plan.transferId, rows)
     }
 

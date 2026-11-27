@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.denzelchiu.expense_tracker.core.money.MoneyFormatter
 import com.denzelchiu.expense_tracker.core.money.MoneyParser
 import com.denzelchiu.expense_tracker.data.repository.AccountRepository
+import com.denzelchiu.expense_tracker.data.repository.CategoryRepository
 import com.denzelchiu.expense_tracker.data.repository.TransactionRepository
 import com.denzelchiu.expense_tracker.domain.AccountLabels
 import com.denzelchiu.expense_tracker.domain.TransferBuilder
@@ -15,6 +16,8 @@ import com.denzelchiu.expense_tracker.domain.TransferRequest
 import com.denzelchiu.expense_tracker.domain.TransferResult
 import com.denzelchiu.expense_tracker.domain.model.Account
 import com.denzelchiu.expense_tracker.domain.model.AccountWithBalance
+import com.denzelchiu.expense_tracker.domain.model.Category
+import com.denzelchiu.expense_tracker.domain.model.CategoryType
 import com.denzelchiu.expense_tracker.domain.model.Transaction
 import com.denzelchiu.expense_tracker.domain.model.TxSource
 import com.denzelchiu.expense_tracker.domain.model.TxType
@@ -42,6 +45,8 @@ data class TransactionEditorUiState(
     val kind: EntryKind = EntryKind.EXPENSE,
     val accounts: List<AccountWithBalance> = emptyList(),
     val labels: Map<Long, String> = emptyMap(),
+    val categories: List<Category> = emptyList(),
+    val categoryId: Long? = null,
     val accountId: Long? = null,
     val toAccountId: Long? = null,
     val amount: String = "",
@@ -57,6 +62,8 @@ data class TransactionEditorUiState(
     val saved: Boolean = false,
 ) {
     val account: Account? get() = accounts.firstOrNull { it.account.id == accountId }?.account
+    val category: Category? get() = categories.firstOrNull { it.id == categoryId }
+    val categoryType: CategoryType get() = if (kind == EntryKind.INCOME) CategoryType.INCOME else CategoryType.EXPENSE
     val toAccount: Account? get() = accounts.firstOrNull { it.account.id == toAccountId }?.account
     val isCrossCurrency: Boolean
         get() = kind == EntryKind.TRANSFER && account != null && toAccount != null && account?.currency != toAccount?.currency
@@ -66,6 +73,7 @@ data class TransactionEditorUiState(
 class TransactionEditorViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val accountRepository: AccountRepository,
+    private val categoryRepository: CategoryRepository,
     private val transactionRepository: TransactionRepository,
     private val transferBuilder: TransferBuilder,
     private val clock: Clock,
@@ -97,6 +105,8 @@ class TransactionEditorViewModel @Inject constructor(
     private suspend fun load() {
         val accounts = accountRepository.observeAccountsWithBalance().first()
         val labels = AccountLabels.of(accounts.map { it.account })
+        val categories = categoryRepository.observeAll().first()
+        _state.update { it.copy(categories = categories) }
         if (editId > 0 && loadExisting(editId, accounts, labels)) return
 
         val from = accounts.firstOrNull { it.account.id == initialAccountId }?.account ?: accounts.firstOrNull()?.account
@@ -155,6 +165,7 @@ class TransactionEditorViewModel @Inject constructor(
                 accounts = accounts,
                 labels = labels,
                 accountId = tx.accountId,
+                categoryId = tx.categoryId,
                 toAccountId = accounts.firstOrNull { a -> a.account.id != tx.accountId }?.account?.id,
                 amount = MoneyFormatter.toInput(tx.amount, tx.currency),
                 counterparty = tx.counterparty.orEmpty(),
@@ -166,7 +177,16 @@ class TransactionEditorViewModel @Inject constructor(
         return true
     }
 
-    fun setKind(kind: EntryKind) = _state.update { if (it.isEditing) it else it.copy(kind = kind, errors = emptySet()) }
+    fun setKind(kind: EntryKind) = _state.update {
+        if (it.isEditing) {
+            it
+        } else {
+            // A category belongs to expenses or to income, so switching between them clears it.
+            it.copy(kind = kind, errors = emptySet(), categoryId = null)
+        }
+    }
+
+    fun setCategory(id: Long?) = _state.update { it.copy(categoryId = id) }
 
     fun setAccount(id: Long) = _state.update {
         val to = if (it.toAccountId == id) it.accounts.firstOrNull { a -> a.account.id != id }?.account?.id else it.toAccountId
@@ -219,7 +239,7 @@ class TransactionEditorViewModel @Inject constructor(
             occurredAt = occurredAt,
             counterparty = s.counterparty.trim().ifBlank { null },
             note = s.note.trim().ifBlank { null },
-            categoryId = base?.categoryId,
+            categoryId = s.categoryId,
             source = base?.source ?: TxSource.MANUAL,
             externalRef = base?.externalRef,
         )

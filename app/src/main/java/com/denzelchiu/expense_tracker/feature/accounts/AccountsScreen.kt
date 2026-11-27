@@ -13,16 +13,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,13 +31,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.denzelchiu.expense_tracker.R
 import com.denzelchiu.expense_tracker.core.money.AppCurrency
 import com.denzelchiu.expense_tracker.core.money.MoneyFormatter
+import com.denzelchiu.expense_tracker.domain.model.CategoryType
+import com.denzelchiu.expense_tracker.feature.budget.BudgetTab
+import com.denzelchiu.expense_tracker.feature.categories.CategoriesTab
 import com.denzelchiu.expense_tracker.ui.components.AccountRow
 import com.denzelchiu.expense_tracker.ui.components.AmountText
 import com.denzelchiu.expense_tracker.ui.components.CircleIconButton
 import com.denzelchiu.expense_tracker.ui.components.FormCard
 import com.denzelchiu.expense_tracker.ui.components.FormDivider
 import com.denzelchiu.expense_tracker.ui.components.HeroCard
-import com.denzelchiu.expense_tracker.ui.components.PlaceholderCard
 import com.denzelchiu.expense_tracker.ui.components.SectionHeader
 import com.denzelchiu.expense_tracker.ui.components.SegmentedControl
 import com.denzelchiu.expense_tracker.ui.components.TabScreen
@@ -55,10 +53,13 @@ fun AccountsScreen(
     onOpenAccount: (Long) -> Unit,
     onAddAccount: () -> Unit,
     onTransfer: () -> Unit,
+    tab: Int,
+    onTabChange: (Int) -> Unit,
+    onOpenCategory: (Long) -> Unit,
+    onAddCategory: (CategoryType) -> Unit,
     viewModel: AccountsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var tab by rememberSaveable { mutableIntStateOf(0) }
     TabScreen(
         contentPadding = contentPadding,
         header = {
@@ -81,7 +82,7 @@ fun AccountsScreen(
                 stringResource(R.string.tab_budget),
             ),
             selectedIndex = tab,
-            onSelect = { tab = it },
+            onSelect = onTabChange,
         )
         when (tab) {
             0 -> {
@@ -103,16 +104,8 @@ fun AccountsScreen(
                     AddAccountRow(onClick = onAddAccount)
                 }
             }
-            1 -> PlaceholderCard(
-                icon = Icons.Outlined.Category,
-                title = stringResource(R.string.placeholder_categories_title),
-                body = stringResource(R.string.placeholder_categories_body),
-            )
-            else -> PlaceholderCard(
-                icon = Icons.Outlined.PieChart,
-                title = stringResource(R.string.placeholder_budget_title),
-                body = stringResource(R.string.placeholder_budget_body),
-            )
+            1 -> CategoriesTab(onOpenCategory = onOpenCategory, onAddCategory = onAddCategory)
+            else -> BudgetTab()
         }
     }
 }

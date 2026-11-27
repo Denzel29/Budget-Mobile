@@ -1,5 +1,6 @@
 package com.denzelchiu.expense_tracker.feature.transaction
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,9 +8,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.SwapHoriz
@@ -17,6 +20,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -28,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -40,14 +45,18 @@ import com.denzelchiu.expense_tracker.R
 import com.denzelchiu.expense_tracker.core.money.AppCurrency
 import com.denzelchiu.expense_tracker.core.money.ExchangeRate
 import com.denzelchiu.expense_tracker.core.money.MoneyFormatter
+import com.denzelchiu.expense_tracker.domain.model.CategoryType
 import com.denzelchiu.expense_tracker.domain.model.Transaction
 import com.denzelchiu.expense_tracker.domain.model.TxType
 import com.denzelchiu.expense_tracker.ui.components.AmountText
+import com.denzelchiu.expense_tracker.ui.components.CategoryIcons
+import com.denzelchiu.expense_tracker.ui.components.CategoryPickerSheet
 import com.denzelchiu.expense_tracker.ui.components.CircleIconButton
 import com.denzelchiu.expense_tracker.ui.components.DetailRow
 import com.denzelchiu.expense_tracker.ui.components.DetailScreen
 import com.denzelchiu.expense_tracker.ui.components.ExpenseCard
 import com.denzelchiu.expense_tracker.ui.components.IconCircle
+import com.denzelchiu.expense_tracker.ui.components.categoryPath
 import com.denzelchiu.expense_tracker.ui.components.entryIcon
 import com.denzelchiu.expense_tracker.ui.components.entryTitle
 import com.denzelchiu.expense_tracker.ui.components.entryTypeLabel
@@ -63,6 +72,7 @@ fun TransactionDetailScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var pickCategory by rememberSaveable { mutableStateOf(false) }
     val tx = state.transaction
 
     DetailScreen(
@@ -102,8 +112,21 @@ fun TransactionDetailScreen(
         when {
             tx == null -> Unit
             tx.type.isTransferLeg -> TransferContent(state)
-            else -> EntryContent(tx, state)
+            else -> EntryContent(tx, state, onCategoryClick = { pickCategory = true })
         }
+    }
+
+    if (pickCategory && tx != null) {
+        CategoryPickerSheet(
+            categories = state.categories,
+            type = if (tx.type == TxType.INCOME) CategoryType.INCOME else CategoryType.EXPENSE,
+            selectedId = tx.categoryId,
+            onSelect = {
+                viewModel.setCategory(it)
+                pickCategory = false
+            },
+            onDismiss = { pickCategory = false },
+        )
     }
 
     if (confirmDelete && tx != null) {
@@ -130,7 +153,7 @@ fun TransactionDetailScreen(
 }
 
 @Composable
-private fun EntryContent(tx: Transaction, state: TransactionDetailUiState) {
+private fun EntryContent(tx: Transaction, state: TransactionDetailUiState, onCategoryClick: () -> Unit) {
     val colors = ExpenseTheme.colors
     val isIncome = tx.type == TxType.INCOME
     val account = state.labels[tx.accountId].orEmpty()
@@ -144,7 +167,13 @@ private fun EntryContent(tx: Transaction, state: TransactionDetailUiState) {
         showPlus = isIncome,
         amountColor = if (isIncome) colors.income else colors.textPrimary,
     )
-    CategoryCard()
+    val byId = state.categories.associateBy { it.id }
+    val category = tx.categoryId?.let { byId[it] }
+    CategoryCard(
+        name = category?.let { categoryPath(it, byId) },
+        icon = category?.let { CategoryIcons.get(it.iconKey) } ?: Icons.Outlined.Sell,
+        onClick = onCategoryClick,
+    )
     DetailsCard {
         DetailRow(stringResource(R.string.label_account), account)
         Divider()
@@ -248,23 +277,29 @@ private fun Summary(
 }
 
 @Composable
-private fun CategoryCard() {
-    ExpenseCard {
+private fun CategoryCard(name: String?, icon: ImageVector, onClick: () -> Unit) {
+    ExpenseCard(modifier = Modifier.clip(MaterialTheme.shapes.medium).clickable(onClick = onClick)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconCircle(icon = Icons.Outlined.Sell, size = 40.dp, iconSize = 20.dp)
+            IconCircle(icon = icon, size = 40.dp, iconSize = 20.dp)
             Spacer(Modifier.width(14.dp))
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.label_category),
                     style = MaterialTheme.typography.bodySmall,
                     color = ExpenseTheme.colors.textSecondary,
                 )
                 Text(
-                    text = stringResource(R.string.uncategorized),
+                    text = name ?: stringResource(R.string.uncategorized),
                     style = MaterialTheme.typography.titleSmall,
-                    color = ExpenseTheme.colors.textPrimary,
+                    color = if (name == null) ExpenseTheme.colors.textMuted else ExpenseTheme.colors.textPrimary,
                 )
             }
+            Icon(
+                imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+                tint = ExpenseTheme.colors.textMuted,
+                modifier = Modifier.size(20.dp),
+            )
         }
     }
 }

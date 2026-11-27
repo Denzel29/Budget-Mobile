@@ -36,6 +36,19 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets {
+        // The migration test reads the exported Room schemas.
+        getByName("androidTest").assets.directories.add("$projectDir/schemas")
+    }
+}
+
+configurations.matching { it.name.contains("AndroidTest") }.configureEach {
+    // Room's migration test reads schema files with kotlinx-serialization 1.8, but something else
+    // pins core to 1.7.3, which crashes the reader. Only the test classpath is changed.
+    resolutionStrategy.force(
+        "org.jetbrains.kotlinx:kotlinx-serialization-core:1.8.1",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.8.1",
+    )
 }
 
 ksp {
@@ -73,4 +86,5 @@ dependencies {
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.room.testing)
 }

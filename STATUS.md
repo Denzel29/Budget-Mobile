@@ -58,10 +58,35 @@ Fixed while testing: cards were only about 60% wide on the account detail and tr
 
 Known cosmetic issues: long transfer titles are cut off in the Activity list ("MTN Mobile Money -> Ec..."); the amount field shows no thousands separators while typing; the launcher icon gradient was not checked.
 
-Phase 1 is closed once editing and the remaining filters are checked.
+Phase 1 is closed once editing and the remaining filters are checked. It was committed on 27 Nov (`83924e9`).
+
+### Phase 2: Categories and budgets (code complete, 27 Nov 2026, not committed)
+Built:
+- Room database version 2 with a migration (`MIGRATION_1_2`): `categories`, `budgets` and `month_plans` tables. The migration SQL was checked against the generated `app/schemas/.../2.json`.
+- Default categories (editable): Expense: Food & Dining, Transport, Airtime, Rent, Shopping, Utilities, Health, Hobbies, Entertainment, Education, Fees. Income: Salary, Business, Gift, Refund, Other income. Subcategories (one level only) for Food & Dining (Groceries, Restaurants, Coffee & snacks), Transport (Moto, Bus, Fuel), Shopping (Clothes, Household) and Utilities (Electricity, Water, Internet). Seeded on first launch and by the migration, with fixed IDs.
+- A category nothing refers to is deleted; one with transactions, budgets or subcategories is archived (hidden from pickers, history kept, can be restored). Fees (ID 11) can't be removed.
+- Transfer fees are filed under Fees automatically, so they count as spending. Existing fees were moved to Fees by the migration. Transfer legs never have a category.
+- Budgets are RWF only, per top-level expense category and month, plus an expected income per month. Subcategory spending rolls up into its parent. Transfers and income never count; spending in other currencies is ignored.
+- Alert states: amber from 80% of the planned amount, red "Over" from 100%.
+- Copy previous month: fills categories the month doesn't have yet, keeps amounts already set, copies the expected income only when the month has none.
+- Screens: Categories tab (Expense / Income, subcategory counts, add), category editor (name, icon grid, subcategories, remove or restore), Budget tab (month switcher, planned total, expected income, planned against actual per category, add, edit, remove, copy), category picker in the transaction editor and detail screen (category, then optional subcategory), Home budget card ("Left to spend") and Budget by Category list, and a category spending screen (spent, budget, by subcategory, recent).
+- Activity rows still show the transaction type, not the category.
+
+Checked:
+- 57 unit tests pass (15 new: status thresholds, rounding, roll-up, transfers, income, fees, other currencies, copy month).
+- 16 instrumented tests pass on the Pixel_8 emulator (13 new: seeded categories, fees filing, remove or archive, restore of a subcategory and of a parent, parent rules, planned amount set/update/remove, copy previous month, and the version 1 to 2 migration test).
+- Migration test (`MigrationTest`): builds a real version 1 database with accounts, an expense, a transfer and its fee, migrates it, and checks the data is untouched, 27 default categories exist, only the fee moved to Fees, and the budget tables work. It needs `room-testing` (added, test only) and a test-only override of kotlinx-serialization-core to 1.8.1 in `app/build.gradle.kts`, because something else pins 1.7.3, which crashes Room's schema reader.
+- Also installed over a real Phase 1 database on the emulator: the migration kept all accounts and transactions.
+- On the emulator: Categories tab, Budget tab (set expected income, plan Food & Dining, edit and remove amounts), amber 93% and red Over states, copy November's plan into December, picking Food & Dining > Groceries on a transaction, Home budget card and list, category spending screen.
+- Category screens on the emulator: add a category with an icon, rename it, remove an unused one (deleted), add subcategories under Food & Dining, remove a used one (archived, shown under Archived), restore it (comes back with its subcategories). Dark mode on the Categories list, the editor, the Budget tab and the add-category sheet.
+
+Fixed while testing the category screens: the parent editor's subcategory list didn't refresh after adding a subcategory; restoring an archived parent didn't bring its subcategories back; an archived category's editor still offered "Add subcategory".
+
+Not checked: the Income side of the Categories tab, and renaming a subcategory.
 
 ## Next
-- Check editing and the remaining filters, then plan Phase 2 (categories with subcategories, budgets).
+- Check editing and the remaining filters from Phase 1.
+- Phase 3: auto categorization rules. Plan to be approved first.
 
 ## Open questions
 - None. SMS samples and statement samples (MoMo history, Ecobank statement) are needed before Phase 4.

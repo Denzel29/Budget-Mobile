@@ -178,4 +178,74 @@
     <string name="action_save_income">Save income</string>
     <string name="action_save_transfer">Save transfer</string>
     <string name="action_save_changes">Save changes</string>
+
+    <!-- Phase 2: categories and budgets -->
+    <string name="picker_category">Choose category</string>
+    <string name="no_category">No category</string>
+    <plurals name="subcategory_count">
+        <item quantity="one">%d subcategory</item>
+        <item quantity="other">%d subcategories</item>
+    </plurals>
+    <string name="no_subcategories">No subcategories</string>
+    <string name="just_category">Just %1$s</string>
+    <string name="budget_over">Over</string>
+    <string name="heading_categories">Categories</string>
+    <string name="heading_category">Category</string>
+    <string name="heading_new_category">New</string>
+    <string name="heading_subcategories">Subcategories</string>
+    <string name="action_add_category">Add category</string>
+    <string name="action_add_subcategory">Add subcategory</string>
+    <string name="action_save_category">Save category</string>
+    <string name="action_delete_category">Remove category</string>
+    <string name="field_category_name">Name</string>
+    <string name="field_category_icon">Icon</string>
+    <string name="placeholder_category_name">For example Groceries</string>
+    <string name="category_in_parent">In %1$s</string>
+    <string name="category_archived">Archived</string>
+    <string name="category_fees_note">Transfer fees are filed here, so this category can\'t be removed.</string>
+    <string name="category_remove_title">Remove this category?</string>
+    <string name="category_remove_unused">It isn\'t used anywhere, so it will be deleted.</string>
+    <string name="category_remove_used">It has transactions, budgets or subcategories, so it will be archived: hidden from pickers, with your history kept.</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_restore">Restore category</string>
+    <string name="categories_empty">No categories yet.</string>
+
+    <string name="budget_planned">Planned</string>
+    <string name="budget_spent">Spent</string>
+    <string name="budget_left">Left</string>
+    <string name="budget_expected_income">Expected income</string>
+    <string name="budget_not_planned">Not planned yet</string>
+    <string name="budget_unplanned_spending">Spending without a plan</string>
+    <string name="budget_copy">Copy %1$s\'s plan</string>
+    <string name="budget_add_category">Add category</string>
+    <string name="budget_edit_title">Planned amount</string>
+    <string name="budget_income_title">Expected income</string>
+    <string name="budget_of">%1$s of %2$s</string>
+    <string name="budget_left_text">%1$s left</string>
+    <string name="budget_over_by">Over by %1$s</string>
+    <string name="budget_rwf_note">Budgets are in RWF. Transfers never count.</string>
+    <string name="budget_empty_title">No plan for this month</string>
+    <string name="budget_empty_body">Set an amount for each category you want to track. Spending in other categories is shown separately.</string>
+    <string name="budget_all_planned">Every expense category is planned.</string>
+    <string name="budget_previous_month">Previous month</string>
+    <string name="budget_next_month">Next month</string>
+    <string name="action_save">Save</string>
+
+    <string name="home_left_to_spend">Left to spend</string>
+    <string name="home_over_budget">Over budget by</string>
+    <string name="home_spent_label">Spent %1$s</string>
+    <string name="home_budget_label">Budget %1$s</string>
+    <string name="heading_budget">Budget</string>
+    <string name="heading_by_category">by Category</string>
+    <string name="action_edit_plan">Edit</string>
+    <string name="home_plan_title">Plan your month</string>
+    <string name="home_plan_body">Set a budget to see what is left to spend and how each category is doing.</string>
+    <string name="action_plan_budget">Plan budget</string>
+
+    <string name="spending_spent">Spent this month</string>
+    <string name="spending_by_sub">By subcategory</string>
+    <string name="spending_recent">Recent</string>
+    <string name="spending_in_category">In the category itself</string>
+    <string name="spending_none">No spending in this category this month.</string>
+    <string name="spending_no_budget">No budget set</string>
 </resources>
