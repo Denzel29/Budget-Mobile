@@ -8,16 +8,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.denzelchiu.expense_tracker.feature.accounts.AccountDetailScreen
+import com.denzelchiu.expense_tracker.feature.accounts.AccountEditorScreen
 import com.denzelchiu.expense_tracker.feature.accounts.AccountsScreen
 import com.denzelchiu.expense_tracker.feature.activity.ActivityScreen
 import com.denzelchiu.expense_tracker.feature.home.HomeScreen
 import com.denzelchiu.expense_tracker.feature.reports.ReportsScreen
 import com.denzelchiu.expense_tracker.feature.settings.SettingsScreen
-import com.denzelchiu.expense_tracker.feature.transaction.NewTransactionScreen
+import com.denzelchiu.expense_tracker.feature.transaction.EntryKind
+import com.denzelchiu.expense_tracker.feature.transaction.TransactionDetailScreen
+import com.denzelchiu.expense_tracker.feature.transaction.TransactionEditorScreen
 import com.denzelchiu.expense_tracker.ui.components.AppBackground
 import com.denzelchiu.expense_tracker.ui.components.AppBottomBar
 
@@ -29,6 +35,9 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
         currentDestination?.hierarchy?.any { it.route == tab.route } == true
     }
 
+    val openTransaction: (Long) -> Unit = { navController.navigate(Routes.transactionDetail(it)) }
+    val openAccount: (Long) -> Unit = { navController.navigate(Routes.accountDetail(it)) }
+
     AppBackground {
         Scaffold(
             // The gradient comes from AppBackground, so the scaffold itself is see-through.
@@ -39,7 +48,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                     AppBottomBar(
                         selected = selectedTab,
                         onSelect = navController::navigateToTab,
-                        onAddClick = { navController.navigate(Routes.NEW_TRANSACTION) },
+                        onAddClick = { navController.navigate(Routes.transactionEditor()) },
                     )
                 }
             },
@@ -49,13 +58,75 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
                     HomeScreen(
                         contentPadding = innerPadding,
                         onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                        onOpenAccount = openAccount,
+                        onSeeAllAccounts = { navController.navigateToTab(TopLevelDestination.ACCOUNTS) },
                     )
                 }
-                composable(Routes.ACTIVITY) { ActivityScreen(contentPadding = innerPadding) }
-                composable(Routes.ACCOUNTS) { AccountsScreen(contentPadding = innerPadding) }
+                composable(Routes.ACTIVITY) {
+                    ActivityScreen(contentPadding = innerPadding, onOpenTransaction = openTransaction)
+                }
+                composable(Routes.ACCOUNTS) {
+                    AccountsScreen(
+                        contentPadding = innerPadding,
+                        onOpenAccount = openAccount,
+                        onAddAccount = { navController.navigate(Routes.accountEditor()) },
+                        onTransfer = { navController.navigate(Routes.transactionEditor(kind = EntryKind.TRANSFER.name)) },
+                    )
+                }
                 composable(Routes.REPORTS) { ReportsScreen(contentPadding = innerPadding) }
                 composable(Routes.SETTINGS) { SettingsScreen(onBack = navController::popBackStack) }
-                composable(Routes.NEW_TRANSACTION) { NewTransactionScreen(onClose = navController::popBackStack) }
+
+                composable(
+                    route = Routes.ACCOUNT_DETAIL,
+                    arguments = listOf(navArgument(NavArgs.ACCOUNT_ID) { type = NavType.LongType }),
+                ) {
+                    AccountDetailScreen(
+                        onBack = navController::popBackStack,
+                        onEdit = { navController.navigate(Routes.accountEditor(it)) },
+                        onOpenTransaction = openTransaction,
+                        onAddTransaction = { navController.navigate(Routes.transactionEditor(accountId = it)) },
+                    )
+                }
+                composable(
+                    route = Routes.ACCOUNT_EDITOR,
+                    arguments = listOf(
+                        navArgument(NavArgs.ACCOUNT_ID) {
+                            type = NavType.LongType
+                            defaultValue = -1L
+                        },
+                    ),
+                ) {
+                    AccountEditorScreen(onClose = navController::popBackStack)
+                }
+                composable(
+                    route = Routes.TRANSACTION_DETAIL,
+                    arguments = listOf(navArgument(NavArgs.TX_ID) { type = NavType.LongType }),
+                ) {
+                    TransactionDetailScreen(
+                        onBack = navController::popBackStack,
+                        onEdit = { navController.navigate(Routes.transactionEditor(txId = it)) },
+                    )
+                }
+                composable(
+                    route = Routes.TRANSACTION_EDITOR,
+                    arguments = listOf(
+                        navArgument(NavArgs.TX_ID) {
+                            type = NavType.LongType
+                            defaultValue = -1L
+                        },
+                        navArgument(NavArgs.KIND) {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                        navArgument(NavArgs.ACCOUNT_ID) {
+                            type = NavType.LongType
+                            defaultValue = -1L
+                        },
+                    ),
+                ) {
+                    TransactionEditorScreen(onClose = navController::popBackStack)
+                }
             }
         }
     }

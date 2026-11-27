@@ -57,4 +57,125 @@
     <string name="placeholder_new_title">Add a transaction</string>
     <string name="placeholder_new_body">The form for expenses, income and transfers is built in Phase 1.</string>
     <string name="privacy_note">Everything stays on this phone. No internet access.</string>
+
+    <!-- Phase 1: shared -->
+    <string name="heading_edit">Edit</string>
+    <string name="heading_account">Account</string>
+    <string name="heading_details">Details</string>
+    <string name="heading_source">Source</string>
+    <string name="action_see_all">See all</string>
+    <string name="action_transfer">Transfer</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_more">More options</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="today_with_date">Today, %1$s</string>
+    <string name="yesterday_with_date">Yesterday, %1$s</string>
+
+    <!-- Transaction types -->
+    <string name="type_expense">Expense</string>
+    <string name="type_income">Income</string>
+    <string name="type_transfer">Transfer</string>
+    <string name="type_fee">Fee</string>
+    <string name="transfer_fee_title">Transfer fee</string>
+    <string name="transfer_title">%1$s → %2$s</string>
+    <string name="transfer_to">To %1$s</string>
+    <string name="transfer_from">From %1$s</string>
+    <string name="transfer_subtitle">Transfer · not counted in spending</string>
+    <string name="not_counted">Not counted</string>
+
+    <!-- Home -->
+    <string name="spent_this_month">Spent this month</string>
+    <string name="income_this_month">Income this month</string>
+
+    <!-- Accounts -->
+    <string name="account_type_mobile_money">Mobile money</string>
+    <string name="account_type_bank">Bank</string>
+    <string name="account_type_cash">Cash</string>
+    <string name="account_subtitle">%1$s · %2$s</string>
+    <string name="total_balance">Total balance</string>
+    <string name="totals_note">Each currency is totalled separately</string>
+    <string name="label_balance">Balance</string>
+    <string name="opening_balance_value">Opening balance %1$s</string>
+    <string name="action_add_transaction">Add transaction</string>
+    <string name="action_edit_account">Edit account</string>
+    <string name="account_empty_title">No transactions yet</string>
+    <string name="account_empty_body">Transactions in this account will be listed here.</string>
+
+    <!-- Account editor -->
+    <string name="field_name">Name</string>
+    <string name="field_name_placeholder">e.g. MTN Mobile Money</string>
+    <string name="field_type">Type</string>
+    <string name="field_currency">Currency</string>
+    <string name="currency_locked">The currency can\'t change once the account has transactions.</string>
+    <string name="field_opening_balance">Opening balance</string>
+    <string name="opening_balance_hint">The balance before the first transaction you record.</string>
+    <string name="error_name_required">Enter a name.</string>
+    <string name="error_amount_invalid">Enter a valid amount.</string>
+    <string name="action_save_account">Save account</string>
+    <string name="action_delete_account">Delete account</string>
+    <string name="delete_account_title">Delete this account?</string>
+    <string name="delete_account_body">It has no transactions, so nothing else is affected.</string>
+
+    <!-- Activity -->
+    <string name="filter_all">All</string>
+    <string name="filter_income">Income</string>
+    <string name="filter_expenses">Expenses</string>
+    <string name="filter_transfers">Transfers</string>
+    <string name="filter_empty_title">Nothing to show</string>
+    <string name="filter_empty_body">No transactions match this filter.</string>
+
+    <!-- Transaction detail -->
+    <string name="detail_subtitle">%1$s · %2$s</string>
+    <string name="label_category">Category</string>
+    <string name="uncategorized">Uncategorized</string>
+    <string name="label_account">Account</string>
+    <string name="label_date">Date</string>
+    <string name="label_from">From</string>
+    <string name="label_to">To</string>
+    <string name="label_sent">Sent</string>
+    <string name="label_received">Received</string>
+    <string name="label_rate">Rate</string>
+    <string name="label_fee">Fee</string>
+    <string name="label_note">Note</string>
+    <string name="label_part_of_transfer">Part of transfer</string>
+    <string name="delete_title">Delete this transaction?</string>
+    <string name="delete_body_entry">This can\'t be undone.</string>
+    <string name="delete_body_transfer">Both sides of this transfer and its fee will be deleted. This can\'t be undone.</string>
+    <string name="delete_body_fee">Only the fee is deleted. The transfer stays.</string>
+
+    <!-- Transaction editor -->
+    <string name="field_amount">Amount</string>
+    <string name="field_amount_sent">Amount sent</string>
+    <string name="field_account">Account</string>
+    <string name="field_from">From</string>
+    <string name="field_to">To</string>
+    <string name="field_paid_to">Paid to</string>
+    <string name="field_received_from">Received from</string>
+    <string name="field_received">Amount received</string>
+    <string name="field_fee">Fee</string>
+    <string name="field_date">Date</string>
+    <string name="field_time">Time</string>
+    <string name="field_note">Note</string>
+    <string name="placeholder_counterparty">Name or business</string>
+    <string name="placeholder_optional">Optional</string>
+    <string name="choose_account">Choose an account</string>
+    <string name="picker_account">Choose account</string>
+    <string name="picker_from">Send from</string>
+    <string name="picker_to">Send to</string>
+    <string name="hint_transfer">Choose Transfer to move money between your own accounts.</string>
+    <string name="hint_fee">A fee is saved as an expense from the source account.</string>
+    <string name="rate_line">Rate: %1$s</string>
+    <string name="error_amount">Enter an amount above zero.</string>
+    <string name="error_received">Enter the amount that arrived.</string>
+    <string name="error_fee">Enter a valid fee.</string>
+    <string name="error_same_account">Choose two different accounts.</string>
+    <string name="error_to_account">Choose where the money went.</string>
+    <string name="action_save_expense">Save expense</string>
+    <string name="action_save_income">Save income</string>
+    <string name="action_save_transfer">Save transfer</string>
+    <string name="action_save_changes">Save changes</string>
 </resources>

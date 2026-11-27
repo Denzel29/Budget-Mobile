@@ -1,7 +1,6 @@
 package com.denzelchiu.expense_tracker.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -15,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +32,7 @@ fun SegmentedControl(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
     height: Dp = Dimens.segmentHeight,
+    enabled: Boolean = true,
 ) {
     val colors = ExpenseTheme.colors
     Row(
@@ -42,7 +43,6 @@ fun SegmentedControl(
             .background(colors.segmentTrack)
             .padding(4.dp)
             .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(0.dp),
     ) {
         options.forEachIndexed { index, label ->
             val selected = index == selectedIndex
@@ -51,7 +51,13 @@ fun SegmentedControl(
                 .fillMaxHeight()
                 .let { if (selected) it.cardSurface(shape = PillShape, elevation = 4.dp) else it }
                 .clip(PillShape)
-                .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(index) })
+                .selectable(
+                    selected = selected,
+                    enabled = enabled,
+                    role = Role.Tab,
+                    onClick = { onSelect(index) },
+                )
+                .let { if (!enabled && !selected) it.alpha(0.5f) else it }
             Box(modifier = segmentModifier, contentAlignment = Alignment.Center) {
                 Text(
                     text = label,

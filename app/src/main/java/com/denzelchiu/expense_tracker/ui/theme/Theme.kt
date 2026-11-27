@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 
 private val LocalExpenseColors = staticCompositionLocalOf { LightExpenseColors }
 private val LocalExpenseTextStyles = staticCompositionLocalOf { DefaultExpenseTextStyles }
@@ -19,6 +20,10 @@ private fun materialColors(c: ExpenseColors, dark: Boolean) =
             background = c.background, onBackground = c.textPrimary,
             surface = c.surface, onSurface = c.textPrimary,
             surfaceVariant = c.fieldBackground, onSurfaceVariant = c.textSecondary,
+            surfaceTint = Color.Transparent,
+            surfaceContainerLowest = c.surface, surfaceContainerLow = c.surface,
+            surfaceContainer = c.surface, surfaceContainerHigh = c.surface,
+            surfaceContainerHighest = c.fieldBackground,
             outline = c.cardBorder, outlineVariant = c.divider,
             error = c.danger, scrim = c.scrim,
         )
@@ -28,6 +33,10 @@ private fun materialColors(c: ExpenseColors, dark: Boolean) =
             background = c.background, onBackground = c.textPrimary,
             surface = c.surface, onSurface = c.textPrimary,
             surfaceVariant = c.fieldBackground, onSurfaceVariant = c.textSecondary,
+            surfaceTint = Color.Transparent,
+            surfaceContainerLowest = c.surface, surfaceContainerLow = c.surface,
+            surfaceContainer = c.surface, surfaceContainerHigh = c.surface,
+            surfaceContainerHighest = c.fieldBackground,
             outline = c.cardBorder, outlineVariant = c.divider,
             error = c.danger, scrim = c.scrim,
         )

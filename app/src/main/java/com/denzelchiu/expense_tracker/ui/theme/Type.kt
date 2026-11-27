@@ -51,16 +51,16 @@ internal val ExpenseTypography = Typography(
     // Section headings such as "Your Accounts" and centered screen titles
     titleMedium = style(18, FontWeight.Normal, 24, tracking = -0.01),
     // Row titles
-    titleSmall = style(15, FontWeight.SemiBold, 20),
-    bodyLarge = style(15, FontWeight.Normal, 21),
-    bodyMedium = style(13.5, FontWeight.Normal, 19),
-    bodySmall = style(12.5, FontWeight.Normal, 17),
+    titleSmall = style(16, FontWeight.SemiBold, 22),
+    bodyLarge = style(16, FontWeight.Normal, 23),
+    bodyMedium = style(15, FontWeight.Normal, 21),
+    bodySmall = style(14, FontWeight.Normal, 19),
     // Buttons
-    labelLarge = style(15, FontWeight.SemiBold, 20),
+    labelLarge = style(16, FontWeight.SemiBold, 22),
     // Chips, tabs
-    labelMedium = style(13, FontWeight.Medium, 18),
+    labelMedium = style(14, FontWeight.Medium, 20),
     // Bottom navigation labels, small caps headers
-    labelSmall = style(11, FontWeight.Medium, 14),
+    labelSmall = style(12, FontWeight.Medium, 16),
 )
 
 /** Text styles that Material's Typography doesn't have slots for. */
@@ -75,6 +75,6 @@ data class ExpenseTextStyles(
 internal val DefaultExpenseTextStyles = ExpenseTextStyles(
     amountHero = style(32, FontWeight.Bold, 38, tracking = -0.019),
     amountLarge = style(24, FontWeight.Bold, 30, tracking = -0.017),
-    amountRow = style(15, FontWeight.SemiBold, 20),
-    sectionCaps = style(12, FontWeight.SemiBold, 16, tracking = 0.066),
+    amountRow = style(16, FontWeight.SemiBold, 22),
+    sectionCaps = style(13, FontWeight.SemiBold, 18, tracking = 0.066),
 )
