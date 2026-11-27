@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="880" viewBox="0 0 420 880" font-family="Inter, 'SF Pro Text', 'Segoe UI', Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDF3FD"/>
+      <stop offset="0.4" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A8A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="blueglow" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1570EF" flood-opacity="0.28"/>
+    </filter>
+    <clipPath id="phone"><rect width="375" height="812" rx="44"/></clipPath>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></g></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></g></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5L20.5 11.5a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.3"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10.5 21 19 10.5h-6z" fill="none" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></g></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 10.5h7"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14 8l2.5 2.5"/></g></symbol>
+  </defs>
+  <rect width="420" height="880" fill="#DCE7F7"/>
+  <g transform="translate(22,34)">
+    <g clip-path="url(#phone)">
+      <rect width="375" height="812" fill="url(#bg)"/>
+
+      <!-- Status bar -->
+      <text x="32" y="34" font-size="15" font-weight="600" fill="#0F172A">9:41</text>
+      <g fill="#0F172A">
+        <rect x="290" y="28" width="3" height="6" rx="1"/><rect x="295" y="25" width="3" height="9" rx="1"/><rect x="300" y="22" width="3" height="12" rx="1"/><rect x="305" y="20" width="3" height="14" rx="1" opacity="0.3"/>
+        <rect x="318" y="21" width="22" height="12" rx="3.5" fill="none" stroke="#0F172A" stroke-width="1.2" opacity="0.5"/><rect x="320" y="23" width="16" height="8" rx="2"/><rect x="341" y="25" width="1.6" height="4" rx="0.8" opacity="0.5"/>
+      </g>
+
+      <!-- Header -->
+      <circle cx="46" cy="82" r="23" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <use href="#i-back" x="35" y="71" width="22" height="22" stroke="#0F172A"/>
+      <text x="187.5" y="88" text-anchor="middle" font-size="17" fill="#0F172A">Transaction <tspan font-weight="700">Details</tspan></text>
+      <circle cx="329" cy="82" r="23" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <use href="#i-more" x="318" y="71" width="22" height="22" fill="#0F172A"/>
+
+      <!-- Summary -->
+      <circle cx="187.5" cy="158" r="32" fill="#EEF4FE"/>
+      <use href="#i-store" x="172.5" y="143" width="30" height="30" stroke="#1570EF"/>
+      <text x="187.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">Flutterwave Rwanda</text>
+      <text x="187.5" y="242" text-anchor="middle" font-size="13" fill="#64748B">Payment · MTN MoMo</text>
+      <text x="187.5" y="290" text-anchor="middle" font-size="34" font-weight="700" fill="#0F172A" letter-spacing="-0.8">−45,000 <tspan font-size="16" font-weight="500" fill="#64748B" letter-spacing="0">RWF</tspan></text>
+
+      <!-- Category -->
+      <rect x="20" y="318" width="335" height="72" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <circle cx="56" cy="354" r="20" fill="#EEF4FE"/>
+      <use href="#i-tag" x="45" y="343" width="22" height="22" stroke="#1570EF"/>
+      <text x="88" y="348" font-size="12" fill="#64748B">Category</text>
+      <text x="88" y="368" font-size="15" font-weight="600" fill="#0F172A">Hobbies</text>
+      <rect x="265" y="338" width="74" height="32" rx="16" fill="#FFFFFF" stroke="#1570EF" stroke-width="1.3"/>
+      <text x="302" y="359" text-anchor="middle" font-size="13" font-weight="600" fill="#1570EF">Change</text>
+      <use href="#i-bolt" x="24" y="398" width="14" height="14" stroke="#64748B"/>
+      <text x="42" y="410" font-size="12" fill="#64748B">Set automatically by rule <tspan font-weight="600" fill="#0F172A">Flutterwave</tspan></text>
+
+      <!-- Details -->
+      <rect x="20" y="426" width="335" height="196" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <g font-size="13.5">
+        <text x="38" y="458" fill="#64748B">Account</text>
+        <text x="337" y="458" text-anchor="end" font-weight="600" fill="#0F172A">MTN Mobile Money</text>
+        <line x1="38" y1="474" x2="337" y2="474" stroke="#EEF2F7"/>
+        <text x="38" y="497" fill="#64748B">Date</text>
+        <text x="337" y="497" text-anchor="end" font-weight="600" fill="#0F172A">Fri, 27 Nov 2026 · 14:07</text>
+        <line x1="38" y1="513" x2="337" y2="513" stroke="#EEF2F7"/>
+        <text x="38" y="536" fill="#64748B">Fee</text>
+        <text x="337" y="536" text-anchor="end" font-weight="600" fill="#0F172A">0 RWF</text>
+        <line x1="38" y1="552" x2="337" y2="552" stroke="#EEF2F7"/>
+        <text x="38" y="575" fill="#64748B">Balance after</text>
+        <text x="337" y="575" text-anchor="end" font-weight="600" fill="#0F172A">25,570 RWF</text>
+        <line x1="38" y1="591" x2="337" y2="591" stroke="#EEF2F7"/>
+        <text x="38" y="610" fill="#64748B">Transaction ID</text>
+        <text x="315" y="610" text-anchor="end" font-weight="600" fill="#0F172A">32220218880</text>
+      </g>
+      <use href="#i-copy" x="321" y="597" width="17" height="17" stroke="#1570EF"/>
+
+      <!-- Original SMS (collapsed) -->
+      <rect x="20" y="636" width="335" height="64" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <circle cx="56" cy="668" r="20" fill="#F1F5F9"/>
+      <use href="#i-sms" x="45" y="657" width="22" height="22" stroke="#475569"/>
+      <text x="88" y="663" font-size="14.5" font-weight="600" fill="#0F172A">Original message</text>
+      <text x="88" y="682" font-size="12" fill="#64748B">From MoMo · stays on this phone</text>
+      <use href="#i-down" x="317" y="658" width="20" height="20" stroke="#94A3B8"/>
+
+      <!-- Actions -->
+      <rect x="20" y="720" width="120" height="52" rx="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <use href="#i-note" x="42" y="736" width="20" height="20" stroke="#334155"/>
+      <text x="70" y="751" font-size="14" font-weight="600" fill="#334155">Add note</text>
+      <rect x="150" y="720" width="205" height="52" rx="26" fill="#1570EF" filter="url(#blueglow)"/>
+      <use href="#i-bolt" x="182" y="736" width="20" height="20" stroke="#FFFFFF"/>
+      <text x="210" y="751" font-size="14" font-weight="600" fill="#FFFFFF">Create rule from this</text>
+
+      <rect x="120" y="801" width="135" height="5" rx="2.5" fill="#0F172A"/>
+    </g>
+    <rect width="375" height="812" rx="44" fill="none" stroke="#C9D7EC"/>
+  </g>
+</svg>

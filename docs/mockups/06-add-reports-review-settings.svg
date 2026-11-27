@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1650" height="900" viewBox="0 0 1650 900" font-family="Inter, 'SF Pro Text', 'Segoe UI', Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF3FD"/><stop offset="0.4" stop-color="#FFFFFF"/></linearGradient>
+    <filter id="soft" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E3A8A" flood-opacity="0.06"/></filter>
+    <filter id="blueglow" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1570EF" flood-opacity="0.28"/></filter>
+    <clipPath id="phone"><rect width="375" height="812" rx="44"/></clipPath>
+    <symbol id="sb" viewBox="0 0 375 50"><text x="32" y="34" font-size="15" font-weight="600" fill="#0F172A">9:41</text><g fill="#0F172A"><rect x="290" y="28" width="3" height="6" rx="1"/><rect x="295" y="25" width="3" height="9" rx="1"/><rect x="300" y="22" width="3" height="12" rx="1"/><rect x="305" y="20" width="3" height="14" rx="1" opacity="0.3"/><rect x="318" y="21" width="22" height="12" rx="3.5" fill="none" stroke="#0F172A" stroke-width="1.2" opacity="0.5"/><rect x="320" y="23" width="16" height="8" rx="2"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M6 6V5.5A2.5 2.5 0 0 1 8.5 3H16"/><path d="M21 11h-4a2 2 0 0 0 0 4h4"/></g></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5L20.5 11.5a1.5 1.5 0 0 1 0 2.1l-6.9 6.9a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.3"/></g></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12v8h13v-8M10 20v-4.5h4V20"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14 8l2.5 2.5"/></g></symbol>
+    <symbol id="i-transfer" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h13M14.5 5 18 8.5 14.5 12"/><path d="M19 15.5H6M9.5 12 6 15.5 9.5 19"/></g></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M8.5 5l1.5 4.5M13.5 5l1.5 4.5"/></g></symbol>
+    <symbol id="i-sms" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 10.5h7"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="none" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.3v.2"/></g></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10.5 21 19 10.5h-6z" fill="none" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" fill="none" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+    <symbol id="i-homenav" viewBox="0 0 24 24"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M10 21v-5.5h4V21"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M4 20.5h16M7 16.5V12M12 16.5V6.5M17 16.5V9.5"/></g></symbol>
+  </defs>
+  <rect width="1650" height="900" fill="#DCE7F7"/>
+  <g font-size="15" font-weight="600" fill="#334155" text-anchor="middle">
+    <text x="217.5" y="32">10 · New transaction (+ button)</text>
+    <text x="622.5" y="32">11 · Reports</text>
+    <text x="1027.5" y="32">12 · Review messages</text>
+    <text x="1432.5" y="32">13 · Settings</text>
+  </g>
+
+  <!-- ============ 10 · NEW TRANSACTION ============ -->
+  <g transform="translate(30,60)">
+    <g clip-path="url(#phone)">
+      <rect width="375" height="812" fill="url(#bg)"/>
+      <use href="#sb" width="375" height="50"/>
+      <circle cx="46" cy="82" r="23" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <use href="#i-close" x="35" y="71" width="22" height="22" stroke="#0F172A"/>
+      <text x="187.5" y="88" text-anchor="middle" font-size="17" fill="#0F172A">New <tspan font-weight="700">Transaction</tspan></text>
+
+      <rect x="20" y="116" width="335" height="44" rx="22" fill="#EEF2F8"/>
+      <rect x="24" y="120" width="109" height="36" rx="18" fill="#FFFFFF" filter="url(#soft)"/>
+      <g font-size="13.5" text-anchor="middle"><text x="78.5" y="143" font-weight="600" fill="#0F172A">Expense</text><text x="187.5" y="143" fill="#64748B">Income</text><text x="296.5" y="143" fill="#64748B">Transfer</text></g>
+
+      <text x="187.5" y="196" text-anchor="middle" font-size="12.5" fill="#64748B">Amount</text>
+      <text x="187.5" y="250" text-anchor="middle" font-size="46" font-weight="700" fill="#0F172A" letter-spacing="-1">12,400</text>
+      <rect x="153" y="266" width="69" height="28" rx="14" fill="#F3F6FA"/>
+      <text x="164" y="285" font-size="12.5" font-weight="600" fill="#334155">RWF</text>
+      <use href="#i-down" x="196" y="273" width="14" height="14" stroke="#64748B"/>
+
+      <rect x="20" y="316" width="335" height="300" rx="20" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <g stroke="#EEF2F7"><line x1="84" y1="376" x2="355" y2="376"/><line x1="84" y1="436" x2="355" y2="436"/><line x1="84" y1="496" x2="355" y2="496"/><line x1="84" y1="556" x2="355" y2="556"/></g>
+      <g>
+        <rect x="36" y="329" width="34" height="34" rx="11" fill="#EEF4FE"/><use href="#i-wallet" x="44" y="337" width="18" height="18" stroke="#1570EF"/>
+        <text x="84" y="342" font-size="12" fill="#64748B">Account</text><text x="84" y="360" font-size="14.5" font-weight="600" fill="#0F172A">MTN Mobile Money</text>
+        <use href="#i-chev" x="330" y="337" width="18" height="18" stroke="#94A3B8"/>
+
+        <rect x="36" y="389" width="34" height="34" rx="11" fill="#EEF4FE"/><use href="#i-tag" x="44" y="397" width="18" height="18" stroke="#1570EF"/>
+        <text x="84" y="402" font-size="12" fill="#64748B">Category</text><text x="84" y="420" font-size="14.5" font-weight="600" fill="#0F172A">Food &amp; Dining</text>
+        <use href="#i-chev" x="330" y="397" width="18" height="18" stroke="#94A3B8"/>
+
+        <rect x="36" y="449" width="34" height="34" rx="11" fill="#EEF4FE"/><use href="#i-store" x="44" y="457" width="18" height="18" stroke="#1570EF"/>
+        <text x="84" y="462" font-size="12" fill="#64748B">Paid to</text><text x="84" y="480" font-size="14.5" font-weight="600" fill="#0F172A">Simba Supermarket</text>
+        <use href="#i-chev" x="330" y="457" width="18" height="18" stroke="#94A3B8"/>
+
+        <rect x="36" y="509" width="34" height="34" rx="11" fill="#EEF4FE"/><use href="#i-cal" x="44" y="517" width="18" height="18" stroke="#1570EF"/>
+        <text x="84" y="522" font-size="12" fill="#64748B">Date</text><text x="84" y="540" font-size="14.5" font-weight="600" fill="#0F172A">Today, 27 Nov · 18:10</text>
+        <use href="#i-chev" x="330" y="517" width="18" height="18" stroke="#94A3B8"/>
+
+        <rect x="36" y="569" width="34" height="34" rx="11" fill="#EEF4FE"/><use href="#i-edit" x="44" y="577" width="18" height="18" stroke="#1570EF"/>
+        <text x="84" y="582" font-size="12" fill="#64748B">Note</text><text x="84" y="600" font-size="14.5" fill="#94A3B8">Optional</text>
+      </g>
+
+      <text x="187.5" y="650" text-anchor="middle" font-size="12" fill="#64748B">Choose Transfer to move money between your own accounts.</text>
+
+      <rect x="20" y="734" width="335" height="52" rx="26" fill="#1570EF" filter="url(#blueglow)"/>
+      <text x="187.5" y="765" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">Save expense</text>
+      <rect x="120" y="801" width="135" height="5" rx="2.5" fill="#0F172A"/>
+    </g>
+    <rect width="375" height="812" rx="44" fill="none" stroke="#C9D7EC"/>
+  </g>
+
+  <!-- ============ 11 · REPORTS ============ -->
+  <g transform="translate(435,60)">
+    <g clip-path="url(#phone)">
+      <rect width="375" height="812" fill="url(#bg)"/>
+      <use href="#sb" width="375" height="50"/>
+      <text x="24" y="92" font-size="23" fill="#0F172A" letter-spacing="-0.3">Your <tspan font-weight="700">Reports</tspan></text>
+      <rect x="251" y="66" width="104" height="36" rx="18" fill="#EEF2F8"/>
+      <rect x="254" y="69" width="49" height="30" rx="15" fill="#FFFFFF" filter="url(#soft)"/>
+      <text x="278.5" y="89" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0F172A">RWF</text>
+      <text x="329" y="89" text-anchor="middle" font-size="12.5" fill="#64748B">USD</text>
+
+      <rect x="20" y="118" width="104" height="36" rx="18" fill="#1570EF"/><text x="72" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">This month</text>
+      <rect x="132" y="118" width="104" height="36" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/><text x="184" y="141" text-anchor="middle" font-size="13" fill="#334155">Last month</text>
+      <rect x="244" y="118" width="96" height="36" rx="18" fill="#FFFFFF" stroke="#E2E8F0"/><use href="#i-cal" x="258" y="128" width="16" height="16" stroke="#334155"/><text x="280" y="141" font-size="13" fill="#334155">Custom</text>
+
+      <rect x="20" y="170" width="335" height="40" rx="20" fill="#EEF2F8"/>
+      <rect x="24" y="174" width="162" height="32" rx="16" fill="#FFFFFF" filter="url(#soft)"/>
+      <text x="105" y="195" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0F172A">Expenses</text>
+      <text x="270" y="195" text-anchor="middle" font-size="13.5" fill="#64748B">Income</text>
+
+      <rect x="20" y="226" width="335" height="214" rx="20" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <text x="38" y="256" font-size="15" font-weight="600" fill="#0F172A">Spending by category</text>
+      <g transform="rotate(-90 106 346)" fill="none" stroke-width="18">
+        <circle cx="106" cy="346" r="58" stroke="#1570EF" stroke-dasharray="104.7 364.4"/>
+        <circle cx="106" cy="346" r="58" stroke="#4A8FF3" stroke-dasharray="64.6 364.4" stroke-dashoffset="-105.7"/>
+        <circle cx="106" cy="346" r="58" stroke="#7EAEF7" stroke-dasharray="53.7 364.4" stroke-dashoffset="-171.3"/>
+        <circle cx="106" cy="346" r="58" stroke="#AFCBFA" stroke-dasharray="39.1 364.4" stroke-dashoffset="-226"/>
+        <circle cx="106" cy="346" r="58" stroke="#D6E4FC" stroke-dasharray="24.5 364.4" stroke-dashoffset="-266.1"/>
+        <circle cx="106" cy="346" r="58" stroke="#CBD5E1" stroke-dasharray="71.9 364.4" stroke-dashoffset="-291.6"/>
+      </g>
+      <text x="106" y="348" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A">297,550</text>
+      <text x="106" y="364" text-anchor="middle" font-size="11" fill="#64748B">RWF spent</text>
+      <g font-size="13">
+        <circle cx="194" cy="284" r="4.5" fill="#1570EF"/><text x="206" y="288" fill="#334155">Food &amp; Dining</text><text x="337" y="288" text-anchor="end" font-weight="600" fill="#0F172A">29%</text>
+        <circle cx="194" cy="310" r="4.5" fill="#4A8FF3"/><text x="206" y="314" fill="#334155">Transport</text><text x="337" y="314" text-anchor="end" font-weight="600" fill="#0F172A">18%</text>
+        <circle cx="194" cy="336" r="4.5" fill="#7EAEF7"/><text x="206" y="340" fill="#334155">Entertainment</text><text x="337" y="340" text-anchor="end" font-weight="600" fill="#0F172A">15%</text>
+        <circle cx="194" cy="362" r="4.5" fill="#AFCBFA"/><text x="206" y="366" fill="#334155">Airtime</text><text x="337" y="366" text-anchor="end" font-weight="600" fill="#0F172A">11%</text>
+        <circle cx="194" cy="388" r="4.5" fill="#D6E4FC" stroke="#AFCBFA"/><text x="206" y="392" fill="#334155">Shopping</text><text x="337" y="392" text-anchor="end" font-weight="600" fill="#0F172A">7%</text>
+        <circle cx="194" cy="414" r="4.5" fill="#CBD5E1"/><text x="206" y="418" fill="#334155">Other</text><text x="337" y="418" text-anchor="end" font-weight="600" fill="#0F172A">20%</text>
+      </g>
+
+      <rect x="20" y="456" width="335" height="196" rx="20" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <text x="38" y="486" font-size="15" font-weight="600" fill="#0F172A">Budget vs actual</text>
+      <text x="337" y="486" text-anchor="end" font-size="13" font-weight="500" fill="#1570EF">See all</text>
+      <g font-size="13">
+        <text x="38" y="518" font-weight="600" fill="#0F172A">Food &amp; Dining</text><text x="337" y="518" text-anchor="end" font-size="12.5" fill="#64748B">85,000 of 120,000</text>
+        <rect x="38" y="528" width="299" height="6" rx="3" fill="#E8EEF7"/><rect x="38" y="528" width="212" height="6" rx="3" fill="#1570EF"/>
+        <text x="38" y="566" font-weight="600" fill="#0F172A">Transport</text><text x="337" y="566" text-anchor="end" font-size="12.5" fill="#B45309">54,000 of 60,000</text>
+        <rect x="38" y="576" width="299" height="6" rx="3" fill="#E8EEF7"/><rect x="38" y="576" width="269" height="6" rx="3" fill="#F59E0B"/>
+        <text x="38" y="614" font-weight="600" fill="#0F172A">Airtime</text><text x="337" y="614" text-anchor="end" font-size="12.5" fill="#DC2626">32,000 of 30,000</text>
+        <rect x="38" y="624" width="299" height="6" rx="3" fill="#DC2626"/>
+      </g>
+      <text x="187.5" y="680" text-anchor="middle" font-size="12" fill="#94A3B8">Transfers between your accounts are left out.</text>
+
+      <rect x="16" y="730" width="343" height="66" rx="24" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <use href="#i-homenav" x="42" y="742" width="22" height="22" stroke="#64748B"/><text x="53" y="781" text-anchor="middle" font-size="11" fill="#64748B">Home</text>
+      <use href="#i-list" x="110" y="742" width="22" height="22" stroke="#64748B"/><text x="121" y="781" text-anchor="middle" font-size="11" fill="#64748B">Activity</text>
+      <circle cx="187.5" cy="763" r="22" fill="#1570EF" filter="url(#blueglow)"/><use href="#i-plus" x="176.5" y="752" width="22" height="22" stroke="#FFFFFF"/>
+      <use href="#i-wallet" x="243" y="742" width="22" height="22" stroke="#64748B"/><text x="254" y="781" text-anchor="middle" font-size="11" fill="#64748B">Accounts</text>
+      <use href="#i-chart" x="311" y="742" width="22" height="22" stroke="#1570EF"/><text x="322" y="781" text-anchor="middle" font-size="11" font-weight="600" fill="#1570EF">Reports</text>
+      <rect x="120" y="801" width="135" height="5" rx="2.5" fill="#0F172A"/>
+    </g>
+    <rect width="375" height="812" rx="44" fill="none" stroke="#C9D7EC"/>
+  </g>
+
+  <!-- ============ 12 · REVIEW MESSAGES ============ -->
+  <g transform="translate(840,60)">
+    <g clip-path="url(#phone)">
+      <rect width="375" height="812" fill="url(#bg)"/>
+      <use href="#sb" width="375" height="50"/>
+      <circle cx="46" cy="82" r="23" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <use href="#i-back" x="35" y="71" width="22" height="22" stroke="#0F172A"/>
+      <text x="187.5" y="88" text-anchor="middle" font-size="17" fill="#0F172A">Review <tspan font-weight="700">Messages</tspan></text>
+
+      <line x1="0" y1="144" x2="375" y2="144" stroke="#E8EEF7"/>
+      <text x="88" y="130" text-anchor="middle" font-size="14" font-weight="600" fill="#0F172A">To review</text>
+      <rect x="128" y="116" width="22" height="20" rx="10" fill="#1570EF"/><text x="139" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+      <rect x="40" y="141" width="120" height="3" rx="1.5" fill="#1570EF"/>
+      <text x="262" y="130" text-anchor="middle" font-size="14" fill="#64748B">Couldn’t read</text>
+      <rect x="312" y="116" width="22" height="20" rx="10" fill="#FEF3E2"/><text x="323" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">1</text>
+
+      <!-- paired transfer -->
+      <rect x="20" y="162" width="335" height="156" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <rect x="36" y="178" width="200" height="24" rx="12" fill="#F1F5F9"/>
+      <use href="#i-transfer" x="44" y="182" width="16" height="16" stroke="#475569"/>
+      <text x="66" y="194" font-size="11.5" font-weight="600" fill="#475569">Transfer · matched 2 messages</text>
+      <rect x="317" y="178" width="22" height="22" rx="7" fill="#1570EF"/><use href="#i-check" x="320" y="181" width="16" height="16" stroke="#FFFFFF"/>
+      <text x="36" y="230" font-size="15" font-weight="600" fill="#0F172A">MoMo → Ecobank RWF</text>
+      <text x="339" y="230" text-anchor="end" font-size="15" font-weight="600" fill="#64748B">200,000 <tspan font-size="11">RWF</tspan></text>
+      <rect x="36" y="242" width="303" height="50" rx="12" fill="#F8FAFD"/>
+      <text x="48" y="262" font-size="12" fill="#475569"><tspan font-weight="600" fill="#0F172A">MoMo</tspan> · 09:30 · sent 200,000 · fee 0</text>
+      <text x="48" y="282" font-size="12" fill="#475569"><tspan font-weight="600" fill="#0F172A">Ecobank</tspan> · 09:31 · received 200,000</text>
+      <text x="339" y="309" text-anchor="end" font-size="12" font-weight="600" fill="#1570EF">Not a transfer? Unpair</text>
+
+      <!-- no rule -->
+      <rect x="20" y="330" width="335" height="126" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <text x="36" y="356" font-size="12" fill="#64748B">MoMo · Today 13:07</text>
+      <rect x="317" y="342" width="22" height="22" rx="7" fill="#1570EF"/><use href="#i-check" x="320" y="345" width="16" height="16" stroke="#FFFFFF"/>
+      <text x="36" y="382" font-size="15" font-weight="600" fill="#0F172A">Hunzwi Candace T.</text>
+      <text x="339" y="382" text-anchor="end" font-size="15" font-weight="600" fill="#0F172A">−150,000 <tspan font-size="11" fill="#64748B">RWF</tspan></text>
+      <rect x="36" y="402" width="168" height="34" rx="17" fill="#FEF3E2"/>
+      <use href="#i-tag" x="48" y="411" width="16" height="16" stroke="#B45309"/>
+      <text x="70" y="424" font-size="13" font-weight="600" fill="#B45309">Choose category</text>
+      <use href="#i-down" x="182" y="412" width="14" height="14" stroke="#B45309"/>
+      <text x="214" y="424" font-size="12" fill="#94A3B8">No rule matched</text>
+
+      <!-- rule matched -->
+      <rect x="20" y="468" width="335" height="126" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <text x="36" y="494" font-size="12" fill="#64748B">MoMo · Today 11:15</text>
+      <rect x="317" y="480" width="22" height="22" rx="7" fill="#1570EF"/><use href="#i-check" x="320" y="483" width="16" height="16" stroke="#FFFFFF"/>
+      <text x="36" y="520" font-size="15" font-weight="600" fill="#0F172A">CANAL+ Rwanda</text>
+      <text x="339" y="520" text-anchor="end" font-size="15" font-weight="600" fill="#0F172A">−15,000 <tspan font-size="11" fill="#64748B">RWF</tspan></text>
+      <rect x="36" y="540" width="156" height="34" rx="17" fill="#EEF4FE"/>
+      <use href="#i-film" x="48" y="549" width="16" height="16" stroke="#1570EF"/>
+      <text x="70" y="562" font-size="13" font-weight="600" fill="#1E3A8A">Entertainment</text>
+      <use href="#i-down" x="170" y="550" width="14" height="14" stroke="#1570EF"/>
+      <text x="202" y="562" font-size="12" fill="#94A3B8">by rule CANAL+</text>
+
+      <text x="187.5" y="626" text-anchor="middle" font-size="12.5" fill="#94A3B8">4 duplicate messages were skipped</text>
+
+      <rect x="20" y="734" width="120" height="52" rx="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="80" y="765" text-anchor="middle" font-size="14.5" font-weight="600" fill="#334155">Discard</text>
+      <rect x="150" y="734" width="205" height="52" rx="26" fill="#1570EF" filter="url(#blueglow)"/>
+      <text x="252.5" y="765" text-anchor="middle" font-size="14.5" font-weight="600" fill="#FFFFFF">Save 3 transactions</text>
+      <rect x="120" y="801" width="135" height="5" rx="2.5" fill="#0F172A"/>
+    </g>
+    <rect width="375" height="812" rx="44" fill="none" stroke="#C9D7EC"/>
+  </g>
+
+  <!-- ============ 13 · SETTINGS ============ -->
+  <g transform="translate(1245,60)">
+    <g clip-path="url(#phone)">
+      <rect width="375" height="812" fill="url(#bg)"/>
+      <use href="#sb" width="375" height="50"/>
+      <circle cx="46" cy="82" r="23" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <use href="#i-back" x="35" y="71" width="22" height="22" stroke="#0F172A"/>
+      <text x="187.5" y="88" text-anchor="middle" font-size="17" fill="#0F172A">App <tspan font-weight="700">Settings</tspan></text>
+      <use href="#i-shield" x="24" y="112" width="16" height="16" stroke="#64748B"/>
+      <text x="46" y="125" font-size="12.5" fill="#64748B">Everything stays on this phone. No internet access.</text>
+
+      <g font-size="12" font-weight="600" fill="#94A3B8" letter-spacing="0.8">
+        <text x="24" y="160">APPEARANCE</text><text x="24" y="296">SMS &amp; RULES</text><text x="24" y="532">DATA</text><text x="24" y="718">SECURITY</text>
+      </g>
+
+      <rect x="20" y="170" width="335" height="100" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <line x1="80" y1="220" x2="355" y2="220" stroke="#EEF2F7"/>
+      <rect x="34" y="179" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-moon" x="41" y="186" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="200" font-size="14.5" font-weight="600" fill="#0F172A">Theme</text><text x="318" y="200" text-anchor="end" font-size="13.5" fill="#64748B">System</text><use href="#i-chev" x="322" y="186" width="18" height="18" stroke="#94A3B8"/>
+      <rect x="34" y="229" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-coin" x="41" y="236" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="250" font-size="14.5" font-weight="600" fill="#0F172A">Main currency</text><text x="318" y="250" text-anchor="end" font-size="13.5" fill="#64748B">RWF</text><use href="#i-chev" x="322" y="236" width="18" height="18" stroke="#94A3B8"/>
+
+      <rect x="20" y="306" width="335" height="200" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <g stroke="#EEF2F7"><line x1="80" y1="356" x2="355" y2="356"/><line x1="80" y1="406" x2="355" y2="406"/><line x1="80" y1="456" x2="355" y2="456"/></g>
+      <rect x="34" y="315" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-sms" x="41" y="322" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="336" font-size="14.5" font-weight="600" fill="#0F172A">SMS senders</text><text x="318" y="336" text-anchor="end" font-size="13.5" fill="#64748B">3 accounts</text><use href="#i-chev" x="322" y="322" width="18" height="18" stroke="#94A3B8"/>
+      <rect x="34" y="365" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-download" x="41" y="372" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="386" font-size="14.5" font-weight="600" fill="#0F172A">Import past messages</text><use href="#i-chev" x="322" y="372" width="18" height="18" stroke="#94A3B8"/>
+      <rect x="34" y="415" width="32" height="32" rx="10" fill="#FEF3E2"/><use href="#i-alert" x="41" y="422" width="18" height="18" stroke="#B45309"/>
+      <text x="80" y="436" font-size="14.5" font-weight="600" fill="#0F172A">Couldn’t read</text>
+      <rect x="296" y="421" width="22" height="20" rx="10" fill="#FEF3E2"/><text x="307" y="435" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">1</text><use href="#i-chev" x="322" y="422" width="18" height="18" stroke="#94A3B8"/>
+      <rect x="34" y="465" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-bolt" x="41" y="472" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="486" font-size="14.5" font-weight="600" fill="#0F172A">Categorization rules</text><text x="318" y="486" text-anchor="end" font-size="13.5" fill="#64748B">6 rules</text><use href="#i-chev" x="322" y="472" width="18" height="18" stroke="#94A3B8"/>
+
+      <rect x="20" y="542" width="335" height="150" rx="18" fill="#FFFFFF" stroke="#E4ECF7" filter="url(#soft)"/>
+      <g stroke="#EEF2F7"><line x1="80" y1="592" x2="355" y2="592"/><line x1="80" y1="642" x2="355" y2="642"/></g>
+      <rect x="34" y="551" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-upload" x="41" y="558" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="572" font-size="14.5" font-weight="600" fill="#0F172A">Export to CSV</text><text x="337" y="572" text-anchor="end" font-size="13.5" font-weight="600" fill="#1570EF">Export</text>
+      <rect x="34" y="601" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-shield" x="41" y="608" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="622" font-size="14.5" font-weight="600" fill="#0F172A">Back up everything</text><text x="337" y="622" text-anchor="end" font-size="13.5" font-weight="600" fill="#1570EF">Back up</text>
+      <rect x="34" y="651" width="32" height="32" rx="10" fill="#EEF4FE"/><use href="#i-restore" x="41" y="658" width="18" height="18" stroke="#1570EF"/>
+      <text x="80" y="672" font-size="14.5" font-weight="600" fill="#0F172A">Restore from backup</text><use href="#i-chev" x="322" y="658" width="18" height="18" stroke="#94A3B8"/>
+
+      <rect x="20" y="728" width="335" height="50" rx="18" fill="#FFFFFF" stroke="#E4ECF7"/>
+      <rect x="34" y="737" width="32" height="32" rx="10" fill="#F3F6FA"/><use href="#i-lock" x="41" y="744" width="18" height="18" stroke="#94A3B8"/>
+      <text x="80" y="758" font-size="14.5" font-weight="600" fill="#94A3B8">App lock</text><text x="337" y="758" text-anchor="end" font-size="12.5" fill="#94A3B8">Final phase</text>
+      <rect x="120" y="801" width="135" height="5" rx="2.5" fill="#0F172A"/>
+    </g>
+    <rect width="375" height="812" rx="44" fill="none" stroke="#C9D7EC"/>
+  </g>
+</svg>

@@ -7,7 +7,7 @@ Build the app one phase at a time. Each phase is a short prompt you paste into a
 1. Create an empty folder for the project and open it in Claude Desktop with Claude Code.
 2. Make a `docs/design` folder and put your app screenshots in it.
 3. Make a `docs/sms-samples` folder and put your redacted MoMo and bank messages in it, one text file per sender.
-4. Create a Firebase project and keep the `google-services.json` file handy for Phase 6.
+4. (Not needed: the app is local only, so there is no Firebase project.)
 5. Copy the CLAUDE.md block below into a file named `CLAUDE.md` in the project root.
 
 ## CLAUDE.md (copy into the project root)
@@ -120,15 +120,13 @@ custom date ranges, plus per account views and budget against actual.
 Use charts that match the style in docs/design. Transfers are excluded.
 ```
 
-### Phase 6: Firebase sync
+### Phase 6: Local export and backup
 
 ```
-Add Firebase Auth sign in and Firestore sync for accounts, transactions,
-categories, budgets and rules. Room stays the source of truth. Handle
-offline use, conflict resolution by last updated time, and first sync on
-a new device. Write Firestore security rules so each user can only access
-their own data. Never sync raw SMS text. I will place google-services.json
-myself.
+The app is local only, with no Firebase and no internet permission. Add CSV
+export of transactions, plus an encrypted backup file covering accounts,
+transactions, categories, budgets and rules. Add restore from that file,
+which replaces the data on the phone. Raw SMS text is never exported to CSV.
 ```
 
 ### Phase 7: Polish and release

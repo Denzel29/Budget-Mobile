@@ -1,3 +1,60 @@
 <resources>
-    <string name="app_name">expense-tracker</string>
+    <string name="app_name">Budget</string>
+    <string name="user_name">Denzel</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_add">New transaction</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">Good morning,</string>
+    <string name="greeting_afternoon">Good afternoon,</string>
+    <string name="greeting_evening">Good evening,</string>
+
+    <!-- Headings: first word regular, second bold -->
+    <string name="heading_your">Your</string>
+    <string name="heading_activity">Activity</string>
+    <string name="heading_accounts">Accounts</string>
+    <string name="heading_reports">Reports</string>
+    <string name="heading_app">App</string>
+    <string name="heading_settings">Settings</string>
+    <string name="heading_new">New</string>
+    <string name="heading_transaction">Transaction</string>
+
+    <!-- Tabs -->
+    <string name="tab_accounts">Accounts</string>
+    <string name="tab_categories">Categories</string>
+    <string name="tab_budget">Budget</string>
+    <string name="tab_expense">Expense</string>
+    <string name="tab_income">Income</string>
+    <string name="tab_transfer">Transfer</string>
+
+    <!-- Actions -->
+    <string name="action_settings">Settings</string>
+    <string name="action_search">Search</string>
+    <string name="action_add_account">Add account</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+
+    <!-- Placeholders for Phase 0 -->
+    <string name="placeholder_home_title">Your budget overview</string>
+    <string name="placeholder_home_body">What\'s left to spend, your accounts and your budget by category will appear here.</string>
+    <string name="placeholder_activity_title">No transactions yet</string>
+    <string name="placeholder_activity_body">Your income, spending and transfers will be listed here by day.</string>
+    <string name="placeholder_accounts_title">Your accounts</string>
+    <string name="placeholder_accounts_body">MTN Mobile Money and your two Ecobank accounts will appear here.</string>
+    <string name="placeholder_categories_title">Your categories</string>
+    <string name="placeholder_categories_body">Expense and income categories, with their subcategories, will appear here.</string>
+    <string name="placeholder_budget_title">Your monthly budget</string>
+    <string name="placeholder_budget_body">Plan expected income and an amount for each category.</string>
+    <string name="placeholder_reports_title">Your reports</string>
+    <string name="placeholder_reports_body">Spending by category and budget against actual will appear here.</string>
+    <string name="placeholder_settings_title">Settings</string>
+    <string name="placeholder_settings_body">Theme, SMS senders, rules, export and backup will appear here.</string>
+    <string name="placeholder_new_title">Add a transaction</string>
+    <string name="placeholder_new_body">The form for expenses, income and transfers is built in Phase 1.</string>
+    <string name="privacy_note">Everything stays on this phone. No internet access.</string>
 </resources>
